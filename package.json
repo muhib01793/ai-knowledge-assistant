@@ -1,0 +1,28 @@
+{
+  "name": "ai-knowledge-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise-Grade AI Knowledge Assistant (RAG) Platform",
+  "workspaces": [
+    "frontend",
+    "backend/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --prefix backend/api run start:dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:ai": "cd backend/ai-service && \"D:\\USTB\\venv\\Scripts\\python.exe\" -m uvicorn app.main:app --reload --port 8000",
+    "build:api": "npm --prefix backend/api run build",
+    "build:web": "npm --prefix frontend run build",
+    "test:api": "npm --prefix backend/api run test",
+    "test:web": "npm --prefix frontend run test",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "db:migrate": "npm --prefix backend/api run prisma:migrate",
+    "db:push": "npm --prefix backend/api run prisma:push",
+    "db:generate": "npm --prefix backend/api run prisma:generate"
+  },
+  "keywords": ["rag", "gemini", "nestjs", "nextjs", "fastapi", "pgvector"],
+  "author": "Enterprise Architecture Team",
+  "license": "MIT"
+}
